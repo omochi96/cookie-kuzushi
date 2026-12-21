@@ -525,19 +525,19 @@ let dirL=false,dirR=false;
 const speed=()=>Math.min(105+S.level*6+Math.sqrt(S.score)*2.6,250);
 
 // ===== 称号 =====
-const TITLES=[
-  {id:'hayawaza',name:'電子レンジより早い',hint:'ステージを70秒以内にクリア'},
-  {id:'kinhaya',name:'よくばりにも程がある',hint:'金のクッキーを割って、80秒以内にクリア'},
-  {id:'sozai',name:'素材の味派',hint:'アイテムを1回も使わずにクリア'},
-  {id:'yoko',name:'落ち着きがない',hint:'1つのステージで、めちゃくちゃ左右に動く'},
-  {id:'okimono',name:'無駄な動きはしない',hint:'ほとんど動かずにクリア'},
-  {id:'love',name:'卵への愛が世界一',hint:'たまごを1こも落とさずにクリア'},
-  {id:'waru',name:'割った卵でオムレツパーティ',hint:'1つのステージで、たまごを5こ割る'},
-  {id:'kinen',name:'普通がいちばん',hint:'金のクッキーを時間切れで消してしまう'},
-  {id:'caffeine',name:'カフェインちゅうどく',hint:'1つのステージで、コーヒーを3回飲む'},
-  {id:'bokun',name:'オーブンの申し子',hint:'「焼きたて」1回で、クッキーを10枚つらぬく'},
-  {id:'girigiri',name:'心臓に悪い',hint:'ライフ残り1でクリア'},
-  {id:'king',name:'クッキー割らずにいられない',hint:'ステージ5までクリア'}
+const TITLES=[ // hint=取る前に見えるヒント / cond=取ったあとに見える本当の条件
+  {id:'hayawaza',name:'電子レンジより早い',hint:'時間との 勝負',cond:'ステージを70秒以内にクリア'},
+  {id:'kinhaya',name:'よくばりにも程がある',hint:'キラリと光るものと、時計を 気にして',cond:'金のクッキーを割って、80秒以内にクリア'},
+  {id:'sozai',name:'素材の味派',hint:'落ちてくるものには 目もくれず',cond:'アイテムを1回も使わずにクリア'},
+  {id:'yoko',name:'落ち着きがない',hint:'右へ 左へ 大いそがし',cond:'1つのステージで、めちゃくちゃ左右に動く'},
+  {id:'okimono',name:'無駄な動きはしない',hint:'ボタンは なるべく さわらない',cond:'ほとんど動かずにクリア'},
+  {id:'love',name:'卵への愛が世界一',hint:'ひとつも 失わない',cond:'たまごを1こも落とさずにクリア'},
+  {id:'waru',name:'割った卵でオムレツパーティ',hint:'床が きいろく なるまで',cond:'1つのステージで、たまごを5こ割る'},
+  {id:'kinen',name:'普通がいちばん',hint:'キラキラが 消えるのを 見届ける',cond:'金のクッキーを時間切れで消してしまう'},
+  {id:'caffeine',name:'カフェインちゅうどく',hint:'一杯では 足りない',cond:'1つのステージで、コーヒーを3回飲む'},
+  {id:'bokun',name:'オーブンの申し子',hint:'アツアツの うちに 何枚も',cond:'「焼きたて」1回で、クッキーを10枚つらぬく'},
+  {id:'girigiri',name:'心臓に悪い',hint:'あと一回で おしまい',cond:'ライフ残り1でクリア'},
+  {id:'king',name:'クッキー割らずにいられない',hint:'ハートの その先へ',cond:'ステージ5までクリア'}
 ];
 const YOKO_DIST=12000,OKIMONO_DIST=3000; // 動いた距離(ドット)の基準
 let got=[];try{got=JSON.parse(localStorage.getItem('cookieTitles')||'[]');}catch(e){}
@@ -1202,7 +1202,7 @@ $('tTitleList').addEventListener('click',()=>{
   initAudio();snd(523,.06);
   $('colCount').textContent=got.length+' / '+TITLES.length;
   $('colList').innerHTML=TITLES.map(t=>got.includes(t.id)
-    ?`<li><b>${t.name}</b><small>${t.hint}</small></li>`
+    ?`<li><b>${t.name}</b><small>${t.cond}</small></li>`
     :`<li class="no"><b>？？？</b><small>ヒント：${t.hint}</small></li>`).join('');
   $('tBtns').hidden=true;$('tCol').hidden=false;
 });
