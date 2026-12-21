@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>クッキー崩し</title>
-<meta name="claude:search" content="ドット絵のクッキー崩し。ブロック崩し風のゲームで、画面下の左右ボタンでパン屋さんのトレーを頭にのせてクッキーを抱えた白いひつじを左右に走らせてたまごを打ち返し、ステージは5つでタイトルから選べ、ステージ4はドーナツの形、最後はハートの形。全部クリアすると、あそんでくれてありがとうの画面とアップデート予告が出る。タイトルで放っておくと、ひつじがお菓子屋さんを営業するムービーが流れる。コーヒーでライフ回復。たまごは最初ゆっくりでスコアが上がるほど速くなる。真ん中に金のクッキーがあり、たまごを床に落とすと割れて中身が出る。並んだクッキーを全部割ると（割れたクッキーのカスがぼろぼろ落ちてくる）ステージクリア。最初に真っ暗な画面をタッチするとBAKE MANIA presentsと出て、タイトル画面ではCOOKIE KUZUSHIのロゴが落ちてきて、ひつじが歩いてきてからつづきから・さいしょからのボタンが出る。割ったクッキーから落ちるアイテムを集めてアイテム欄から使える。ステージごとにタイルの壁、お菓子の棚、ギンガムチェック、夜の窓と背景が変わり、きなり色のレトロな携帯ゲーム機風の本体に、ドット文字のロゴと左右ボタンが並ぶスマホ向けゲーム。">
+<meta name="claude:search" content="ドット絵のクッキー崩し。ブロック崩し風のゲームで、画面下の左右ボタンでパン屋さんのトレーを頭にのせてクッキーを抱えた白いひつじを左右に走らせてたまごを打ち返し、ステージは5つでタイトルから選べ、ステージ4はドーナツの形、最後はハートの形。全部クリアすると、あそんでくれてありがとうの画面とアップデート予告が出る。タイトルで放っておくと、ひつじがお菓子屋さんを営業するムービーが流れる。コーヒーでライフ回復(金のクッキーから必ず出る)。ハイスコアを更新すると今月のランキングに登録できる。条件を満たすと称号がもらえて、タイトルの「しょうごう」で集めた称号を見られる。たまごは最初ゆっくりでスコアが上がるほど速くなる。真ん中に金のクッキーがあり（一定時間で消える）、たまごを床に落とすと割れて中身が出る。並んだクッキーを全部割ると（割れたクッキーのカスがぼろぼろ落ちてくる）ステージクリア。最初に真っ暗な画面をタッチするとBAKE MANIA presentsと出て、タイトル画面ではCOOKIE KUZUSHIのロゴが落ちてきて、ひつじが歩いてきてから（タイトルの「クッキー崩し」をおすと粉が落ちる）つづきから・さいしょからのボタンが出る。割ったクッキーから落ちるアイテムを集めてアイテム欄から使える。ステージごとにタイルの壁、お菓子の棚、ギンガムチェック、夜の窓と背景が変わり、きなり色のレトロな携帯ゲーム機風の本体に、ドット文字のロゴと左右ボタンが並ぶスマホ向けゲーム。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
@@ -32,8 +32,10 @@ canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges;touch
 .ov[hidden]{display:none}
 .ov h2{margin:0;font-size:28px;font-weight:400;color:var(--gold);letter-spacing:.04em;text-shadow:.0625em 0 0 var(--gold),3px 3px 0 var(--wood)}
 .ov p{margin:0;font-size:14px;color:var(--fade)}
+.ov .love{display:inline-block;margin-top:6px;font-weight:400;font-size:20px;color:#ff8fab;text-shadow:.0625em 0 0 currentColor;animation:pop .4s cubic-bezier(.3,1.6,.6,1) both}
 .ov ul{list-style:none;margin:0;padding:0;font-size:13px;text-align:start;display:grid;gap:4px}
 .ov li{display:flex;align-items:center;gap:8px}
+.ov ul[hidden]{display:none}
 .ov li img{width:20px;height:20px;image-rendering:pixelated}
 button{font:inherit;color:var(--deep);border:0;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
 button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
@@ -53,6 +55,48 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 .go:disabled{opacity:.45;cursor:default}
 .confirm{position:absolute;left:8%;right:8%;top:37%;background:var(--cream);color:var(--ink);padding:16px 12px;text-align:center;pointer-events:auto;clip-path:var(--px);box-shadow:inset 0 0 0 3px var(--line),inset 0 -7px 0 #d9c49c;animation:pop .25s cubic-bezier(.3,1.6,.6,1) both}
 .confirm[hidden]{display:none}
+.confirm.rk{z-index:7;top:22%}
+.confirm.rk.col{top:4%;bottom:auto;max-height:92%;overflow-y:auto;padding-top:12px;padding-bottom:12px}
+.confirm.rk .love{display:block;margin:0 0 6px;font-weight:400;font-size:18px;color:#e8732a;text-shadow:.0625em 0 0 currentColor;animation:pop .4s cubic-bezier(.3,1.6,.6,1) both}
+.confirm.rk .love[hidden]{display:none}
+#regName{display:block;width:80%;margin:4px auto 6px;font:16px "DotGothic16",sans-serif;padding:8px 10px;border:0;background:#fff;color:var(--ink);text-align:center;box-shadow:inset 0 0 0 2px var(--wood);-webkit-user-select:text;user-select:text;touch-action:auto;border-radius:0}
+#regName:focus{outline:3px solid var(--gold)}
+#regMsg.err{color:#c8451f}
+.regNote{display:block;margin:-6px 0 10px!important;font-size:11px!important;color:#8a6a50}
+.rkList{list-style:none;margin:6px 0 8px;padding:0;display:grid;gap:4px;text-align:start}
+.rkList li{display:flex;align-items:center;gap:8px;padding:6px 8px;background:#fff6e6;box-shadow:inset 0 0 0 2px #e6d3b0;font-size:15px}
+.rkList li .n{display:inline-flex;align-items:baseline;justify-content:center;gap:1px;min-width:3.1em;padding:3px 4px;color:#8a6a50;font-size:12px}
+.rkList li .n b{font:400 15px/1 "Press Start 2P","DotGothic16",monospace}
+.rkList li .n.r1,.rkList li .n.r2,.rkList li .n.r3{color:#3b2418;clip-path:var(--px);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.rkList li .n.r1{background:#ffd23f}
+.rkList li .n.r2{background:#d9dfe6}
+.rkList li .n.r3{background:#e3a26b}
+.rkList li.first{padding:10px 8px;background:#fff3c4;box-shadow:inset 0 0 0 3px #e0a800;font-size:19px}
+.rkList li.first .n{font-size:14px;padding:5px 6px}
+.rkList li.first .n b{font-size:20px}
+.rkList li.first .sc{color:#b5521a;text-shadow:.0625em 0 0 currentColor}
+.rkList li.first.me{box-shadow:inset 0 0 0 3px #e8732a}
+.go.rkClose{min-width:60%;font-size:18px;padding:10px 24px}
+.rkList li .nm{flex:1;text-shadow:.0625em 0 0 currentColor}
+.rkList li .sc{color:#8a6a50}
+.rkList li.me{box-shadow:inset 0 0 0 2px #e8732a}
+.rkList li.top .n{color:#e8732a}
+.rkList .empty{justify-content:center;color:#8a6a50}
+.tRow{display:flex!important;gap:4px;width:min(86%,250px)}
+.tRow .go{width:auto!important;flex:1;font-size:13px!important;padding:6px 2px!important}
+.confirm.col{top:6%;bottom:6%;display:flex;flex-direction:column}
+.confirm.col[hidden]{display:none}
+.colList{list-style:none;margin:4px 0 10px;padding:0 2px;overflow-y:auto;flex:1;text-align:start;display:grid;gap:6px;align-content:start}
+.colList li{padding:6px 8px;background:#fff6e6;box-shadow:inset 0 0 0 2px #e6d3b0}
+.colList li b{display:block;font-weight:400;font-size:15px;text-shadow:.0625em 0 0 currentColor;color:var(--ink)}
+.colList li small{font-size:12px;color:#8a6a50;margin:0}
+.colList li.no b{color:#b9a88f}
+#colCount{font-size:13px;color:#8a6a50;text-shadow:none}
+.toast{position:absolute;left:8%;right:8%;top:3%;z-index:8;background:#2a1a12;color:#fbefd9;text-align:center;padding:8px 10px;box-shadow:0 0 0 2px #2a1a12,inset 0 0 0 2px #ffd23f;pointer-events:none;animation:tin 2.6s ease both}
+.toast[hidden]{display:none}
+.toast small{display:block;font-size:11px;color:#ffd23f}
+.toast b{font-weight:400;font-size:17px;text-shadow:.0625em 0 0 currentColor}
+@keyframes tin{0%{transform:translateY(-140%);opacity:0}12%{transform:none;opacity:1}85%{transform:none;opacity:1}100%{transform:translateY(-140%);opacity:0}}
 .stages{display:grid!important;grid-template-columns:repeat(5,1fr);gap:6px!important;margin:6px 0 8px}
 .stg{font:inherit;font-size:20px;height:44px;padding:0;background:var(--gold);color:var(--deep);clip-path:var(--px);box-shadow:inset 0 -4px 0 #c48a00;text-shadow:.0625em 0 0 currentColor}
 .stg:disabled{background:#d8c7a6;color:#a8957a;box-shadow:none;cursor:default}
@@ -88,10 +132,17 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 .title[hidden]{display:none}
 .big{position:absolute;left:0;right:0;top:10%;margin:0;display:flex;flex-direction:column;align-items:center;gap:.25em;font:400 10.5cqw/1 "Press Start 2P","DotGothic16",monospace;color:#f0b257;
  text-shadow:3px 0 var(--line),-3px 0 var(--line),0 3px var(--line),0 -3px var(--line),3px 3px var(--line),-3px -3px var(--line),3px -3px var(--line),-3px 3px var(--line),6px 6px 0 var(--pink)}
-.big span:nth-child(2){color:#ffd23f}
-.big small{font:400 6.4cqw/1 "DotGothic16",sans-serif;color:var(--wood);text-shadow:.0625em 0 0 var(--wood);margin-top:.5em;letter-spacing:.1em}
+.big .w2{color:#ffd23f;display:flex}
+.big .k{font-style:normal;display:inline-block}
+.big .sub{display:inline-flex;flex-direction:row;flex-wrap:nowrap;white-space:nowrap;align-items:center;gap:.35em;margin-top:.7em;padding:.3em .9em;border-radius:999px;background:#e8732a;font:400 4.6cqw/1 "DotGothic16",sans-serif;color:#fff;letter-spacing:.12em;text-shadow:.0625em 0 0 #fff;box-shadow:0 .25em 0 #b5521a,inset 0 .12em 0 #f5a066}
+.big .sub img{width:1.15em;height:1.15em;image-rendering:pixelated}
+.big .sub{pointer-events:auto;cursor:pointer;-webkit-user-select:none;user-select:none}
+.big .sub.press{scale:.92 .86}
 .frame{container-type:inline-size}
-.big.drop{animation:drop .7s cubic-bezier(.3,0,.6,1) both}
+.big.drop .w1{animation:drop .7s cubic-bezier(.3,0,.6,1) both}
+.big.drop .k{animation:fall .55s cubic-bezier(.35,0,.65,1) both;animation-delay:calc(.75s + var(--i)*.13s)}
+@keyframes fall{0%{transform:translate(var(--x),-420%) rotate(var(--r));opacity:0}10%{opacity:1}70%{transform:translate(0,0) rotate(0) scale(1.15,.8)}85%{transform:translateY(-12%) scale(.95,1.05)}100%{transform:none}}
+.big.drop .sub{animation:pop .45s cubic-bezier(.3,1.6,.6,1) both;animation-delay:1.85s}
 @keyframes drop{0%{transform:translateY(-140%)}60%{transform:translateY(0) scale(1.15,.85)}75%{transform:translateY(-6%) scale(.95,1.05)}100%{transform:none}}
 .frame.shake{animation:shake .35s steps(6) both}
 @keyframes shake{0%,100%{transform:none}20%{transform:translate(-4px,3px)}40%{transform:translate(4px,-3px)}60%{transform:translate(-3px,-2px)}80%{transform:translate(3px,2px)}}
@@ -151,18 +202,39 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
       <small>スコアとライフは<br>ステージのはじめに もどります</small>
       <div><button class="go" id="pYes">はい</button><button class="go sub2" id="pNo">いいえ</button></div>
      </div>
+     <div class="confirm rk" id="reg" hidden>
+      <p>ハイスコア更新！<br>ランキングに 登録する？</p>
+      <input id="regName" maxlength="6" autocomplete="off" placeholder="ニックネーム" aria-label="ニックネーム">
+      <small id="regMsg">ひらがな・カタカナ・英数字 6文字まで</small>
+      <small class="regNote">※ 名前は みんなに 見えるので、本名は さけてね</small>
+      <div><button class="go" id="regOk">登録する</button><button class="go sub2" id="regNo">しない</button></div>
+     </div>
+     <div class="confirm rk col" id="rankBox" hidden>
+      <p id="rkHead"></p>
+      <b class="love" id="rkMsg" hidden></b>
+      <small id="rkMonth"></small>
+      <ol class="rkList" id="rkList"></ol>
+      <small id="rkMe"></small>
+      <div><button class="go rkClose" id="rkClose">とじる</button></div>
+     </div>
+     <div class="toast" id="toast" hidden><small>称号ゲット！</small><b id="toastName"></b></div>
      <div class="msg" id="msg" hidden>
       <div class="face"><img id="faceImg" alt=""></div>
       <div class="mtx"><b>ひつじ</b><p id="msgText"></p></div>
      </div>
      <div class="title" id="title" hidden>
       <p class="copy">© 2026 BAKE MANIA<br>無断転載・複製禁止</p>
-      <h2 class="big" id="tLogo"><span>COOKIE</span><span>KUZUSHI</span><small>クッキー崩し</small></h2>
+      <h2 class="big" id="tLogo"><span class="w1">COOKIE</span><span class="w2"><i class="k" style="--i:0;--x:-60%;--r:-35deg">K</i><i class="k" style="--i:1;--x:45%;--r:28deg">U</i><i class="k" style="--i:2;--x:-30%;--r:-50deg">Z</i><i class="k" style="--i:3;--x:70%;--r:40deg">U</i><i class="k" style="--i:4;--x:-75%;--r:-22deg">S</i><i class="k" style="--i:5;--x:25%;--r:55deg">H</i><i class="k" style="--i:6;--x:-45%;--r:-30deg">I</i></span><small class="sub"><img class="ck" alt="">クッキー崩し<img class="ck" alt=""></small></h2>
       <div class="tBtns" id="tBtns" hidden>
        <button class="go" id="tCont">つづきから</button>
        <button class="go sub2" id="tNew">さいしょから</button>
-       <button class="go sub2" id="tSelBtn">ステージをえらぶ</button>
+       <div class="tRow"><button class="go sub2" id="tSelBtn">ステージ</button><button class="go sub2" id="tTitleList">しょうごう</button><button class="go sub2" id="tRankBtn">ランキング</button></div>
        <p id="tBest"></p>
+      </div>
+      <div class="confirm col" id="tCol" hidden>
+       <p>しょうごう <span id="colCount"></span></p>
+       <ul class="colList" id="colList"></ul>
+       <div><button class="go sub2" id="colBack">もどる</button></div>
       </div>
       <div class="confirm" id="tSel" hidden>
        <p>ステージをえらぶ</p>
@@ -237,12 +309,12 @@ const TYPES={
   g:{hp:1,pts:200,base:'#ffd23f',edge:'#c48a00',hi:'#fff6c0',chip:'#fff6c0'}
 };
 const LEVELS=[
-  // ステージ1: プレーンだけ(+金)
-  ["ppppppppppp","ppppppppppp","pppppgppppp","ppppppppppp"],
+  // ステージ1: プレーンだけ(+金) ※1〜3は大きいクッキー(9列)
+  ["ppppppppp","ppppgpppp","ppppppppp"],
   // ステージ2: チョコチップが登場
-  ["...ppppp...","..pcccccp..",".pcpppppcp.","pcppcgcppcp",".pcpppppcp.","..pcccccp..","...ppppp..."],
+  ["..ppppp..",".pcccccp.","pcpcgcpcp",".pcccccp.","..ppppp.."],
   // ステージ3: ダブルチョコが登場
-  ["d.d.d.d.d.d",".c.c.c.c.c.","ppcpcpcpcpp","cccccgccccc","ddddddddddd","p.p.p.p.p.p","ccccccccccc"],
+  ["d.d.d.d.d",".c.c.c.c.","pcpcgcpcp","ccccccccc","p.p.p.p.p"],
   // ステージ4: ドーナツの形(まんなかの穴に金のクッキー)
   ["...ddddd...","..dcccccd..",".dccpppccd.","dccp...pccd","dcp..g..pcd","dccp...pccd",".dccpppccd.","..dcccccd..","...ddddd..."],
   // ステージ5: ハートの形
@@ -251,21 +323,24 @@ const LEVELS=[
 const CHIPS=[[4,4],[9,3],[6,8],[10,9],[3,9],[8,11]];
 const CRACKS=[[[7,1],[7,2],[6,3],[6,4],[7,5],[8,6],[8,7]],[[1,7],[2,7],[3,8],[4,8],[5,9],[6,9],[6,10]]];
 const sprites={};
-function makeSprite(t,dmg){
-  const T=TYPES[t],c=document.createElement('canvas');c.width=c.height=14;
-  const x=c.getContext('2d');
-  for(let j=0;j<14;j++)for(let i=0;i<14;i++){
-    const d=Math.hypot(i-6.5,j-6.5);
-    if(d>7)continue;
-    x.fillStyle=d>5.6?T.edge:(i+j<9&&d<4.5&&d>3?T.hi:T.base);
+// N=14 ふつう / N=20 おおきい(ステージ1〜3)
+function makeSprite(t,dmg,N=14){
+  const T=TYPES[t],c=document.createElement('canvas');c.width=c.height=N;
+  const x=c.getContext('2d'),k=N/14,m=N/2-.5,r=N/2;
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+    const d=Math.hypot(i-m,j-m);
+    if(d>r)continue;
+    x.fillStyle=d>r-1.4*Math.max(1,k*.8)?T.edge:(i+j<9*k&&d<r-2.5*k&&d>r-4*k?T.hi:T.base);
     x.fillRect(i,j,1,1);
   }
-  if(T.chip){x.fillStyle=T.chip;for(const[i,j]of CHIPS)x.fillRect(i,j,2,t==='g'?1:2);}
+  const cs=N>14?3:2;
+  if(T.chip){x.fillStyle=T.chip;for(const[i,j]of CHIPS)x.fillRect(Math.round(i*k),Math.round(j*k),cs,t==='g'?1:cs-(N>14?1:0));}
   x.fillStyle='#1e0f08';
-  for(let k=0;k<dmg&&k<2;k++)for(const[i,j]of CRACKS[k])x.fillRect(i,j,1,1);
+  for(let n=0;n<dmg&&n<2;n++)for(const[i,j]of CRACKS[n])x.fillRect(Math.round(i*k),Math.round(j*k),N>14?2:1,N>14?2:1);
   return c;
 }
-for(const t in TYPES)for(let d=0;d<3;d++)sprites[t+d]=makeSprite(t,d);
+for(const t in TYPES)for(let d=0;d<3;d++){sprites[t+d]=makeSprite(t,d);sprites[t+d+'L']=makeSprite(t,d,20);}
+document.querySelectorAll('#tLogo .ck').forEach((im,i)=>im.src=sprites[i?'g0':'c0'].toDataURL());
 
 // ===== アイテム =====
 const PAL={p:'#c8955a',n:'#9a6a38',h:'#7a4a2a',m:'#c08a5a',c:'#5aa9e6',w:'#ffffff',b:'#bfe3ff',k:'#3a1d10',y:'#ffd23f',r:'#e8402a',o:'#ff9a3c'};
@@ -449,9 +524,48 @@ let dirL=false,dirR=false;
 // さいしょはゆっくり、スコアが上がるほど速くなる
 const speed=()=>Math.min(105+S.level*6+Math.sqrt(S.score)*2.6,250);
 
+// ===== 称号 =====
+const TITLES=[
+  {id:'hayawaza',name:'電子レンジより早い',hint:'ステージを70秒以内にクリア'},
+  {id:'kinhaya',name:'よくばりにも程がある',hint:'金のクッキーを割って、80秒以内にクリア'},
+  {id:'sozai',name:'素材の味派',hint:'アイテムを1回も使わずにクリア'},
+  {id:'yoko',name:'落ち着きがない',hint:'1つのステージで、めちゃくちゃ左右に動く'},
+  {id:'okimono',name:'無駄な動きはしない',hint:'ほとんど動かずにクリア'},
+  {id:'love',name:'卵への愛が世界一',hint:'たまごを1こも落とさずにクリア'},
+  {id:'waru',name:'割った卵でオムレツパーティ',hint:'1つのステージで、たまごを5こ割る'},
+  {id:'kinen',name:'普通がいちばん',hint:'金のクッキーを時間切れで消してしまう'},
+  {id:'caffeine',name:'カフェインちゅうどく',hint:'1つのステージで、コーヒーを3回飲む'},
+  {id:'bokun',name:'オーブンの申し子',hint:'「焼きたて」1回で、クッキーを10枚つらぬく'},
+  {id:'girigiri',name:'心臓に悪い',hint:'ライフ残り1でクリア'},
+  {id:'king',name:'クッキー割らずにいられない',hint:'ステージ5までクリア'}
+];
+const YOKO_DIST=12000,OKIMONO_DIST=3000; // 動いた距離(ドット)の基準
+let got=[];try{got=JSON.parse(localStorage.getItem('cookieTitles')||'[]');}catch(e){}
+const toastQ=[];let toastBusy=false;
+function award(id){
+  if(got.includes(id))return;
+  got.push(id);try{localStorage.setItem('cookieTitles',JSON.stringify(got));}catch(e){}
+  toastQ.push(TITLES.find(t=>t.id===id).name);nextToast();
+}
+function nextToast(){
+  if(toastBusy||!toastQ.length)return;
+  toastBusy=true;const el=document.getElementById('toast');
+  document.getElementById('toastName').textContent=toastQ.shift();
+  el.hidden=true;void el.offsetWidth;el.hidden=false;
+  [988,1318,1760].forEach((f,i)=>setTimeout(()=>snd(f,.1,'square',.045),i*80));
+  setTimeout(()=>{el.hidden=true;toastBusy=false;nextToast();},2700);
+}
+let stageT=0,moveDist=0,usedItem=false,goldBroken=false,fireCount=0,coffeeStage=0;
+
+const BIG_STAGES=3; // ステージ1〜3は大きいクッキー
+// 金のクッキーが消えるまでの秒数(たまごが飛んでいる時間だけ数える)。ステージ1・2はゆっくり
+const GOLD_TIME=[45,85,65,115,115];
+let goldT=99,eggsDropped=0;
 function buildLevel(){
-  const L=LEVELS[S.level%LEVELS.length];cookies=[];
-  L.forEach((row,r)=>[...row].forEach((ch,c)=>{if(TYPES[ch])cookies.push({t:ch,hp:TYPES[ch].hp,x:OX+c*CW+1,y:OY+r*CW+1});}));
+  const lv=S.level%LEVELS.length,L=LEVELS[lv],big=lv<BIG_STAGES;cookies=[];
+  const cw=big?22:CW,sz=big?20:14,ox=Math.round((W-L[0].length*cw)/2);
+  goldT=GOLD_TIME[lv]??15;eggsDropped=0;stageT=0;moveDist=0;usedItem=false;goldBroken=false;coffeeStage=0;
+  L.forEach((row,r)=>[...row].forEach((ch,c)=>{if(TYPES[ch])cookies.push({t:ch,hp:TYPES[ch].hp,x:ox+c*cw+1,y:OY+r*cw+1,s:sz,big});}));
 }
 function resetBall(){
   balls=[{x:pad.x,y:pad.y-4,vx:0,vy:0,stuck:true}];
@@ -498,25 +612,29 @@ function saveBest(){if(S.score>best){best=S.score;try{localStorage.setItem('cook
 function burst(c,n=24){
   const T=TYPES[c.t],cols=[T.base,T.edge,T.edge,T.chip||'#6b3a22'];
   for(let i=0;i<n&&crumbs.length<500;i++)crumbs.push({
-    x:c.x+2+Math.random()*10,y:c.y+2+Math.random()*10,
+    x:c.x+2+Math.random()*(c.s-4),y:c.y+2+Math.random()*(c.s-4),
     vx:(Math.random()-.5)*70,vy:-Math.random()*50,
     sz:Math.random()<.55?2:1,sw:Math.random()*6.28,
     col:cols[i%cols.length]});
 }
 function breakCookie(c,quiet){
+  if(c.t==='g')goldBroken=true;
   c.hp=0;S.score+=TYPES[c.t].pts;burst(c);if(!quiet)snd(c.t==='g'?1046:784,.08);
-  if(Math.random()<(c.t==='g'?.5:.06)){
-    drops.push({k:pickItem(),x:c.x+7,y:c.y+7});
+  // 金のクッキーからは必ずコーヒー。ステージ4以降はアイテムが少し出やすい
+  if(c.t==='g'||Math.random()<(S.level>=3?.1:.06)){
+    drops.push({k:c.t==='g'?'coffee':pickItem(),x:c.x+c.s/2,y:c.y+c.s/2});
   }
 }
 
 // ===== アイテムを使う =====
 // 出やすさ(コーヒーはレア)
-const ITEM_W={wide:3,multi:3,slow:3,fire:2,coffee:1};
+const ITEM_W={wide:3,multi:3,slow:3,fire:3,coffee:2};
 function pickItem(){let r=Math.random()*ITEM_KEYS.reduce((a,k)=>a+ITEM_W[k],0);for(const k of ITEM_KEYS){r-=ITEM_W[k];if(r<0)return k;}return ITEM_KEYS[0];}
 function useItem(i){
   const k=S.items[i];if(!k||mode!=='play')return;
-  S.items.splice(i,1);renderSlots();snd(988,.1,'triangle',.07);
+  S.items.splice(i,1);renderSlots();snd(988,.1,'triangle',.07);usedItem=true;
+  if(k==='fire')fireCount=0;
+  if(k==='coffee'&&++coffeeStage>=3)award('caffeine');
   if(k==='wide'){fx.wide=12;}
   if(k==='slow'){fx.slow=8;}
   if(k==='fire'){fx.fire=7;}
@@ -552,23 +670,32 @@ function endSplash(){
 }
 function showTitle(){
   mode='title';TT.t=0;TT.x=-30;TT.dist=0;TT.arrived=-1;
-  $('ov').hidden=true;$('title').hidden=false;$('tBtns').hidden=true;$('tConf').hidden=true;$('tSel').hidden=true;
+  $('ov').hidden=true;$('title').hidden=false;$('tBtns').hidden=true;$('tConf').hidden=true;$('tSel').hidden=true;$('tCol').hidden=true;$('reg').hidden=true;$('rankBox').hidden=true;
   const sv=loadGame();$('tCont').disabled=!sv;
   $('tBest').textContent=best?'ハイスコア '+best:'';
   const L=$('tLogo');L.classList.remove('drop');void L.offsetWidth;L.classList.add('drop');
   setTimeout(()=>{const f=$('frame');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');sweep(180,50,.3,'square',.1);snd(70,.3,'triangle',.12);},430);
+  setTimeout(()=>{if(mode==='title')[784,1046].forEach((f,i)=>setTimeout(()=>snd(f,.08,'triangle',.05),i*80));},1900);
   if(reduce)skipTitle();
 }
-function skipTitle(){TT.t=Math.max(TT.t,1);TT.x=W/2;arrive();}
+function skipTitle(){TT.t=Math.max(TT.t,2.2);TT.x=W/2;arrive();}
 function arrive(){
   if(TT.arrived>=0)return;
   TT.arrived=TT.t;setTimeout(()=>sweep(420,1100,.16,'square',.05),40);
   setTimeout(()=>{if(mode==='title'){$('tBtns').hidden=false;}},350);
 }
+function stepCrumbs(dt){
+  for(const p of crumbs){
+    p.vy=Math.min(p.vy+220*dt,p.sz>1?75:55);p.vx*=1-2.5*dt;p.sw+=dt*6;
+    p.x+=(p.vx+Math.sin(p.sw)*8)*dt;p.y+=p.vy*dt;
+  }
+  crumbs=crumbs.filter(p=>p.y<H+2);
+}
 function stepTitle(dt){
+  stepCrumbs(dt);
   TT.t+=dt;
   if(TT.arrived>=0&&!$('tBtns').hidden&&performance.now()-lastInput>12000)startMovie();
-  if(TT.t>1&&TT.arrived<0){
+  if(TT.t>2.2&&TT.arrived<0){
     TT.x+=42*dt;TT.dist+=42*dt;
     if(((TT.dist/6)|0)!==(((TT.dist-42*dt)/6)|0))snd(((TT.dist/6|0)&1)?330:262,.05,'triangle',.09);
     if(TT.x>=W/2){TT.x=W/2;arrive();}
@@ -587,10 +714,11 @@ function drawTitle(){
   // ひつじ
   const walking=TT.arrived<0;
   let sy=FLOOR-17,img=walking?sheepSide:sheep;
-  if(walking&&TT.t>1)sy-=((TT.dist/6)|0)&1;
+  if(walking&&TT.t>2.2)sy-=((TT.dist/6)|0)&1;
   if(!walking){const a=TT.t-TT.arrived;if(a<.3)sy-=Math.round(Math.sin(a/.3*Math.PI)*5);}
   g.fillStyle='rgba(59,36,24,.18)';g.fillRect(Math.round(TT.x)-10,FLOOR+1,20,2);
   if(TT.x>-26)g.drawImage(img,Math.round(TT.x)-13,sy);
+  for(const p of crumbs){g.fillStyle=p.col;g.fillRect(p.x|0,p.y|0,p.sz,p.sz);}
 }
 // ===== おみせのムービー(タイトルで何もしないと流れる) =====
 const NOCOOKIE=(()=>{const g2=SHEEP.map(r=>[...r]);for(let j=12;j<=17;j++){const r=g2[j],L=r.indexOf('a'),R=r.lastIndexOf('a');for(let i=L+1;i<R;i++)r[i]='b';}return g2;})();
@@ -662,8 +790,8 @@ function stepMovie(dt){
   once(5.9,()=>{MV.shown[3]=0;snd(1568,.06,'square',.04);setTimeout(()=>snd(2093,.12,'square',.04),70);});
   once(9.3,()=>{MV.shown[0]=0;snd(1568,.06,'square',.04);setTimeout(()=>snd(2093,.12,'square',.04),70);});
   once(12,()=>snd(392,.2,'triangle',.06));
-  once(14,()=>{$('msg').hidden=false;typeText('今日も おつかれさま。');});
-  once(17,()=>typeText('さて、クッキーを 食べようか。'));
+  once(14,()=>{$('msg').hidden=false;typeText('今日もおつかれさま！');});
+  once(17,()=>typeText('クッキーくずして帰ろっと。'));
   if(t>=21)endMovie();
 }
 function drawMovie(){
@@ -708,7 +836,7 @@ const END={t:0,conf:[]};
 function showEnding(){
   mode='ending';END.t=0;END.conf=[];
   $('ov').hidden=true;$('endScore').textContent='スコア '+S.score+(S.score>=best?'　ハイスコア！':'　ハイスコア '+best);
-  $('ending').hidden=false;
+  $('ending').hidden=false;maybeRegister(2600);
   [523,659,784,1046,1318,1568].forEach((f,i)=>setTimeout(()=>snd(f,.2,'square',.05),i*130));
   setTimeout(()=>{[784,988,1175,1568].forEach((f,i)=>setTimeout(()=>snd(f,.25,'triangle',.06),i*160));},1000);
 }
@@ -730,10 +858,81 @@ function drawEnding(){
 }
 $('endBtn').addEventListener('click',()=>{initAudio();snd(660,.08);$('ending').hidden=true;showTitle();});
 
+// ===== ランキング(Supabase) =====
+const SB_URL='https://urfminooizzoralcztys.supabase.co';
+const SB_KEY='sb_publishable_RtmpUx_XfWh9MmYeZyyPLg_6zD-FrUP'; // 公開してよいキー
+const RANK_MSG={1:'今月のクッキーキング',2:'王座まであとひとかじり',3:'おやつには縁起のいい数字',4:'表彰台の となりで 待機中',5:'ショーケースの端っこ'};
+const RANK_OUT=['いまはまだ、何者でもない…','まだ 生地の段階です','オーブンに 入る前の クッキー','伸びしろしか ない','たぶん 卵を割るのが 上手い'];
+let deviceId='';try{deviceId=localStorage.getItem('cookieDevice')||'';if(deviceId.length<16){deviceId='d'+Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');localStorage.setItem('cookieDevice',deviceId);}}catch(e){deviceId='d'+Math.random().toString(16).slice(2)+Math.random().toString(16).slice(2);}
+let runStartBest=best;
+async function sb(fn,body){
+  const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),8000);
+  try{
+    const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body),signal:ctl.signal});
+    if(!r.ok)throw new Error('http '+r.status);
+    return await r.json();
+  }finally{clearTimeout(tm);}
+}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function monthLabel(){const d=new Date(Date.now()+9*3600e3);return (d.getUTCMonth()+1)+'月';}
+async function showRanking(head,msg,myRank){
+  $('rkHead').innerHTML=head||'今月のランキング';
+  $('rkMsg').hidden=!msg;$('rkMsg').textContent=msg||'';
+  $('rkMonth').textContent=monthLabel()+'の 上位5人';
+  $('rkList').innerHTML='<li class="empty">よみこみ中…</li>';$('rkMe').textContent='';
+  $('rankBox').hidden=false;
+  try{
+    const [list,me]=await Promise.all([sb('get_ranking',{p_limit:5}),myRank?Promise.resolve(myRank):sb('my_rank',{p_device:deviceId})]);
+    const myName=(me&&me.name)||'';
+    $('rkList').innerHTML=list.length?list.map(r=>`<li class="${r.rank===1?'first':''} ${(me&&me.rank===r.rank&&r.name===myName)?'me':''}"><span class="n ${r.rank<=3?'r'+r.rank:''}"><b>${r.rank|0}</b>位</span><span class="nm">${esc(r.name)}</span><span class="sc">${r.score|0}</span></li>`).join('')
+      :'<li class="empty">まだ 誰も いません。一番乗りの チャンス！</li>';
+    $('rkMe').textContent=me&&me.rank?('あなた：'+(me.rank>20?'ランク外':me.rank+'位')+'（'+me.score+'点）'):'あなたは まだ 登録していません';
+    // タイトルから見たときも、登録ずみなら順位に合わせたひとことを出す
+    if(!head&&me&&me.rank){
+      $('rkHead').innerHTML=esc(me.name)+'は 現在…<br>'+(me.rank>20?'ランク外です':me.rank+'位です！');
+      $('rkMsg').textContent=RANK_MSG[me.rank]||RANK_OUT[Math.random()*RANK_OUT.length|0];$('rkMsg').hidden=false;
+    }
+  }catch(e){
+    $('rkList').innerHTML='<li class="empty">いまは ランキングを ひらけません<br>（あとで ためしてね）</li>';
+  }
+}
+function askRegister(){
+  let nm='';try{nm=localStorage.getItem('cookieName')||'';}catch(e){}
+  $('regName').value=nm;$('regMsg').textContent='ひらがな・カタカナ・英数字 6文字まで';$('regMsg').classList.remove('err');
+  $('regOk').disabled=false;$('reg').hidden=false;
+  [988,1318].forEach((f,i)=>setTimeout(()=>snd(f,.1,'triangle',.06),i*90));
+}
+$('regNo').addEventListener('click',()=>{$('reg').hidden=true;snd(392,.06);});
+$('regOk').addEventListener('click',async()=>{
+  const name=$('regName').value.normalize('NFKC').trim();
+  const bad=m=>{$('regMsg').textContent=m;$('regMsg').classList.add('err');snd(160,.12,'square',.06);};
+  if(!name)return bad('ニックネームを 入れてね');
+  if(name.length>6||!/^[ぁ-ゖァ-ヺーa-zA-Z0-9]+$/.test(name))return bad('ひらがな・カタカナ・英数字 6文字まで');
+  $('regOk').disabled=true;$('regMsg').textContent='登録中…';$('regMsg').classList.remove('err');
+  try{
+    const r=await sb('submit_score',{p_device:deviceId,p_name:name,p_score:S.score});
+    if(!r||!r.ok){
+      $('regOk').disabled=false;
+      return bad({ng:'その名前は 使えません',name:'使えない文字が 入っています',wait:'ちょっと待ってから もう一度',score:'このスコアは 登録できません'}[r&&r.error]||'登録できませんでした');
+    }
+    try{localStorage.setItem('cookieName',name);}catch(e){}
+    $('reg').hidden=true;
+    const rk=r.rank;
+    const head=esc(name)+'は 現在…<br>'+(rk>20?'ランク外です':rk+'位です！');
+    const msg=RANK_MSG[rk]||RANK_OUT[Math.random()*RANK_OUT.length|0];
+    [523,659,784,1046].forEach((f,i)=>setTimeout(()=>snd(f,.12,'square',.05),i*100));
+    showRanking(head,msg,{rank:rk,score:r.score,name});
+  }catch(e){$('regOk').disabled=false;bad('いまは 登録できません（あとで ためしてね）');}
+});
+$('rkClose').addEventListener('click',()=>{$('rankBox').hidden=true;snd(392,.06);if(mode==='title')$('tBtns').hidden=false;});
+$('tRankBtn').addEventListener('click',()=>{initAudio();snd(523,.06);$('tBtns').hidden=true;showRanking();});
+// ハイスコアを更新したときだけ登録をきく
+function maybeRegister(delay){if(S.score>runStartBest&&S.score>0)setTimeout(askRegister,delay);}
+
 function newGame(d){
   S=d?{score:d.score|0,lives:d.lives|0,level:d.level|0,items:(Array.isArray(d.items)?d.items:[]).filter(k=>ITEMS[k]).slice(0,3)}
      :{score:0,lives:3,level:0,items:[]};
-  buildLevel();resetBall();renderSlots();hud();saveGame();
+  buildLevel();resetBall();renderSlots();hud();saveGame();runStartBest=best;
   $('title').hidden=true;mode='play';
   snd(660,.08);setTimeout(()=>snd(990,.12),90);
 }
@@ -761,10 +960,21 @@ function step(dt){
   if(dir&&balls.some(b=>b.stuck))launch();
   if(dir){pad.v+=dir*ACC*dt;if(Math.sign(pad.v)!==dir)pad.v+=dir*ACC*dt*2;pad.v=Math.max(-MAXV,Math.min(MAXV,pad.v));}
   else{const dec=ACC*1.8*dt;pad.v=Math.abs(pad.v)<=dec?0:pad.v-Math.sign(pad.v)*dec;}
-  pad.x+=pad.v*dt;runDist+=Math.abs(pad.v)*dt;
+  pad.x+=pad.v*dt;runDist+=Math.abs(pad.v)*dt;moveDist+=Math.abs(pad.v)*dt;
+  if(moveDist>=YOKO_DIST)award('yoko');
+  if(balls.some(b=>!b.stuck))stageT+=dt;
   if(pad.x<pad.w/2){pad.x=pad.w/2;pad.v=0;}
   if(pad.x>W-pad.w/2){pad.x=W-pad.w/2;pad.v=0;}
 
+  // 金のクッキーのタイマー
+  if(balls.some(b=>!b.stuck)&&goldT>0){
+    goldT-=dt;
+    if(goldT<=0)for(const c of cookies)if(c.t==='g'&&c.hp>0){
+      c.hp=0;c.vanished=true;award('kinen');
+      for(let i=0;i<16;i++)crumbs.push({x:c.x+c.s/2,y:c.y+c.s/2,vx:(Math.random()-.5)*80,vy:-20-Math.random()*60,sz:Math.random()<.5?2:1,sw:Math.random()*6,col:['#ffd23f','#fff6c0','#ffffff'][i%3]});
+      sweep(1400,300,.35,'triangle',.06);
+    }
+  }
   // 落ちてくるアイテム
   for(const d of drops){
     d.y+=55*dt;
@@ -793,17 +1003,18 @@ function step(dt){
     for(const c of cookies){
       if(c.hp<=0)continue;
       const bx1=b.x-2.5,bx2=b.x+2.5,by1=b.y-2.5,by2=b.y+2.5;
-      if(bx2<c.x||bx1>c.x+14||by2<c.y||by1>c.y+14)continue;
+      if(bx2<c.x||bx1>c.x+c.s||by2<c.y||by1>c.y+c.s)continue;
       if(fx.fire>0){
         breakCookie(c,true);hud();
+        if(++fireCount>=10)award('bokun');
         fireChain=performance.now()-fireLast<450?Math.min(fireChain+1,14):0;fireLast=performance.now();
         const f=660*2**(fireChain/12);
         sweep(f,f*2.2,.09,'square',.045);setTimeout(()=>snd(f*2,.07,'triangle',.06),35);
         continue;
       }
-      const ox=Math.min(bx2-c.x,c.x+14-bx1),oy=Math.min(by2-c.y,c.y+14-by1);
-      if(ox<oy)b.vx=b.x<c.x+7?-Math.abs(b.vx):Math.abs(b.vx);
-      else b.vy=b.y<c.y+7?-Math.abs(b.vy):Math.abs(b.vy);
+      const ox=Math.min(bx2-c.x,c.x+c.s-bx1),oy=Math.min(by2-c.y,c.y+c.s-by1),hs=c.s/2;
+      if(ox<oy)b.vx=b.x<c.x+hs?-Math.abs(b.vx):Math.abs(b.vx);
+      else b.vy=b.y<c.y+hs?-Math.abs(b.vy):Math.abs(b.vy);
       c.hp--;
       if(c.hp<=0)breakCookie(c);else{burst(c,5);snd(220,.05,'triangle',.08);}
       const s0=Math.hypot(b.vx,b.vy),s=speed();
@@ -814,24 +1025,34 @@ function step(dt){
   }
   // 床に落ちたたまごは割れる
   for(const b of balls)if(!b.stuck&&b.y>=H-14){
-    b.gone=true;splats.push({x:Math.round(b.x),y:H-13,t:0});
+    b.gone=true;eggsDropped++;if(eggsDropped>=5)award('waru');splats.push({x:Math.round(b.x),y:H-13,t:0});
     sweep(500,90,.12,'sawtooth',.05);setTimeout(()=>snd(140,.12,'square',.06),40);
   }
   balls=balls.filter(b=>!b.gone);
 
   if(cookies.every(c=>c.hp<=0)){
     mode='clear';saveBest();
+    if(stageT<=70)award('hayawaza');
+    if(goldBroken&&stageT<=80)award('kinhaya');
+    if(!usedItem)award('sozai');
+    if(moveDist<=OKIMONO_DIST)award('okimono');
+    if(eggsDropped===0)award('love');
+    if(S.lives===1)award('girigiri');
+    if(S.level>=4)award('king'); // ステージ5(0から数えて4)以降をクリア
     if(S.level>=LEVELS.length-1){
       clearSave();showEnding();
     }else{
       setMax(S.level+1);snd(523,.1);setTimeout(()=>snd(784,.15),110);
-      overlay('ステージクリア！','おいしく割れました','つぎへ');
+      if(eggsDropped===0){
+        overlay('ステージクリア！','たまごを 1こも 落とさなかった！<br><b class="love">卵への愛が世界一</b>','つぎへ');
+        setTimeout(()=>[1046,1318,1568,2093].forEach((f,i)=>setTimeout(()=>snd(f,.12,'triangle',.06),i*90)),300);
+      }else overlay('ステージクリア！','おいしく割れました','つぎへ');
     }
     return;
   }
   if(!balls.length){
     S.lives--;hud();snd(150,.25,'sawtooth');
-    if(S.lives<=0){mode='over';saveBest();clearSave();overlay('ゲームオーバー','スコア '+S.score,'タイトルへ');}
+    if(S.lives<=0){mode='over';saveBest();clearSave();overlay('ゲームオーバー','スコア '+S.score,'タイトルへ');maybeRegister(900);}
     else resetBall();
   }
 }
@@ -843,7 +1064,20 @@ function draw(){
   if(mode==='ending'){drawEnding();return;}
   if(mode==='title'){drawTitle();return;}
   g.drawImage(bgs[S.level%bgs.length],0,0);
-  for(const c of cookies)if(c.hp>0)g.drawImage(sprites[c.t+(TYPES[c.t].hp-c.hp)],c.x,c.y);
+  const now=performance.now()/1000;
+  for(const c of cookies){
+    if(c.hp<=0)continue;
+    if(c.t==='g'){
+      // のこり5秒で点滅、2秒でもっと速く
+      if(goldT<5&&Math.floor(now*(goldT<2?12:6))%2)continue;
+      g.drawImage(sprites[c.t+(TYPES[c.t].hp-c.hp)+(c.big?'L':'')],c.x,c.y);
+      // きらっと光る
+      const ph=(now*1.3)%1;
+      if(ph<.25){const k=ph<.12?1:0,sx=c.x+Math.round(c.s*.72),sy=c.y+Math.round(c.s*.22);g.fillStyle='#ffffff';g.fillRect(sx,sy-1-k,1,3+k*2);g.fillRect(sx-1-k,sy,3+k*2,1);}
+      continue;
+    }
+    g.drawImage(sprites[c.t+(TYPES[c.t].hp-c.hp)+(c.big?'L':'')],c.x,c.y);
+  }
   for(const p of crumbs){g.fillStyle=p.col;g.fillRect(p.x|0,p.y|0,p.sz,p.sz);}
   // 割れたたまご(白身と黄身がひろがって、すぐ消える)
   for(const sp of splats){
@@ -933,6 +1167,16 @@ cv.addEventListener('pointerdown',e=>{
 });
 let lastInput=performance.now();
 for(const ev of['pointerdown','keydown'])addEventListener(ev,()=>{lastInput=performance.now();},true);
+// タイトルの「クッキー崩し」をおすと、クッキーの粉がパラパラ
+document.querySelector('#tLogo .sub').addEventListener('pointerdown',e=>{
+  e.stopPropagation();initAudio();if(mode!=='title')return;
+  const el=e.currentTarget,r=el.getBoundingClientRect(),c=cv.getBoundingClientRect();
+  const x0=(r.left-c.left)/c.width*W,x1=(r.right-c.left)/c.width*W,y=(r.bottom-c.top)/c.height*H;
+  const cols=['#e8c27a','#d9a25a','#a8743a','#4a2a17','#f8dea6'];
+  for(let i=0;i<26&&crumbs.length<500;i++)crumbs.push({x:x0+Math.random()*(x1-x0),y:y-2-Math.random()*4,vx:(Math.random()-.5)*30,vy:-Math.random()*25,sz:Math.random()<.5?2:1,sw:Math.random()*6,col:cols[i%cols.length]});
+  el.classList.add('press');setTimeout(()=>el.classList.remove('press'),110);
+  for(let i=0;i<3;i++)setTimeout(()=>snd(180+Math.random()*120,.03,'square',.05),i*45);
+});
 $('splash').addEventListener('pointerdown',()=>{initAudio();endSplash();});
 $('title').addEventListener('pointerdown',e=>{initAudio();if(mode==='title'&&TT.arrived<0)skipTitle();});
 $('touch').addEventListener('click',()=>{initAudio();showSplash();});
@@ -954,14 +1198,24 @@ $('stages').addEventListener('click',e=>{
   const b=e.target.closest('.stg');if(!b||b.disabled)return;
   newGame({score:0,lives:3,level:+b.dataset.s,items:[]});
 });
+$('tTitleList').addEventListener('click',()=>{
+  initAudio();snd(523,.06);
+  $('colCount').textContent=got.length+' / '+TITLES.length;
+  $('colList').innerHTML=TITLES.map(t=>got.includes(t.id)
+    ?`<li><b>${t.name}</b><small>${t.hint}</small></li>`
+    :`<li class="no"><b>？？？</b><small>ヒント：${t.hint}</small></li>`).join('');
+  $('tBtns').hidden=true;$('tCol').hidden=false;
+});
+$('colBack').addEventListener('click',()=>{$('tCol').hidden=true;$('tBtns').hidden=false;snd(392,.06);});
 $('selBack').addEventListener('click',()=>{$('tSel').hidden=true;$('tBtns').hidden=false;snd(392,.06);});
 $('cNo').addEventListener('click',()=>{$('tConf').hidden=true;$('tBtns').hidden=false;snd(392,.06);});
 $('slots').addEventListener('pointerdown',e=>{
   const b=e.target.closest('.slot.full');if(!b)return;
   e.preventDefault();initAudio();useItem(+b.dataset.i);
 });
-document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('contextmenu',e=>{if(e.target.tagName!=='INPUT')e.preventDefault();});
 addEventListener('keydown',e=>{
+  if(e.target&&e.target.tagName==='INPUT'){if(e.key==='Enter'&&e.target.id==='regName')$('regOk').click();return;}
   if(e.key==='ArrowLeft')dirL=true;
   if(e.key==='ArrowRight')dirR=true;
   if(mode==='splash'&&(e.key===' '||e.key==='Enter')){initAudio();endSplash();e.preventDefault();return;}
