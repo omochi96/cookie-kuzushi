@@ -884,7 +884,7 @@ async function showRanking(head,msg,myRank){
   try{
     const [list,me]=await Promise.all([sb('get_ranking',{p_limit:5}),myRank?Promise.resolve(myRank):sb('my_rank',{p_device:deviceId})]);
     const myName=(me&&me.name)||'';
-    $('rkList').innerHTML=list.length?list.map(r=>`<li class="${r.rank===1?'first':''} ${(me&&me.rank===r.rank&&r.name===myName)?'me':''}"><span class="n ${r.rank<=3?'r'+r.rank:''}"><b>${r.rank|0}</b>位</span><span class="nm">${esc(r.name)}</span><span class="sc">${r.score|0}</span></li>`).join('')
+    $('rkList').innerHTML=list.length?list.map(r=>`<li class="${r.rank===1?'first':''} ${(me&&me.rank===r.rank)?'me':''}"><span class="n ${r.rank<=3?'r'+r.rank:''}"><b>${r.rank|0}</b>位</span><span class="nm">${esc(r.name)}</span><span class="sc">${r.score|0}</span></li>`).join('')
       :'<li class="empty">まだ 誰も いません。一番乗りの チャンス！</li>';
     $('rkMe').textContent=me&&me.rank?('あなた：'+(me.rank>20?'ランク外':me.rank+'位')+'（'+me.score+'点）'):'あなたは まだ 登録していません';
     // タイトルから見たときも、登録ずみなら順位に合わせたひとことを出す
@@ -913,7 +913,7 @@ $('regOk').addEventListener('click',async()=>{
     const r=await sb('submit_score',{p_device:deviceId,p_name:name,p_score:S.score});
     if(!r||!r.ok){
       $('regOk').disabled=false;
-      return bad({ng:'その名前は 使えません',name:'使えない文字が 入っています',wait:'ちょっと待ってから もう一度',score:'このスコアは 登録できません'}[r&&r.error]||'登録できませんでした');
+      return bad({taken:'その名前は 今月 もう使われています',ng:'その名前は 使えません',name:'使えない文字が 入っています',wait:'ちょっと待ってから もう一度',score:'このスコアは 登録できません'}[r&&r.error]||'登録できませんでした');
     }
     try{localStorage.setItem('cookieName',name);}catch(e){}
     $('reg').hidden=true;
