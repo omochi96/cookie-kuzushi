@@ -537,7 +537,9 @@ const TITLES=[ // hint=取る前に見えるヒント / cond=取ったあとに�
   {id:'caffeine',name:'カフェインちゅうどく',hint:'一杯では 足りない',cond:'1つのステージで、コーヒーを3回飲む'},
   {id:'bokun',name:'オーブンの申し子',hint:'アツアツの うちに 何枚も',cond:'「焼きたて」1回で、クッキーを10枚つらぬく'},
   {id:'girigiri',name:'心臓に悪い',hint:'あと一回で おしまい',cond:'ライフ残り1でクリア'},
-  {id:'king',name:'クッキー割らずにいられない',hint:'ハートの その先へ',cond:'ステージ5までクリア'}
+  {id:'king',name:'クッキー割らずにいられない',hint:'ハートの その先へ',cond:'ステージ5までクリア'},
+  {id:'nosave',name:'貯金しない派',hint:'宵越しの アイテムは 持たない',cond:'1つのステージで、5種類のアイテムを全部使う'},
+  {id:'dango',name:'花より団子',hint:'落ちてくるものより、目の前のクッキー',cond:'アイテムが3こ以上落ちてきたのに、1つも拾わずにクリア'}
 ];
 const YOKO_DIST=12000,OKIMONO_DIST=3000; // 動いた距離(ドット)の基準
 let got=[];try{got=JSON.parse(localStorage.getItem('cookieTitles')||'[]');}catch(e){}
@@ -555,7 +557,7 @@ function nextToast(){
   [988,1318,1760].forEach((f,i)=>setTimeout(()=>snd(f,.1,'square',.045),i*80));
   setTimeout(()=>{el.hidden=true;toastBusy=false;nextToast();},2700);
 }
-let stageT=0,moveDist=0,usedItem=false,goldBroken=false,fireCount=0,coffeeStage=0;
+let stageT=0,moveDist=0,usedItem=false,goldBroken=false,fireCount=0,coffeeStage=0,itemsSpawned=0,itemsCaught=0,itemsUsed=0,usedKinds=new Set();
 
 const BIG_STAGES=3; // ステージ1〜3は大きいクッキー
 // 金のクッキーが消えるまでの秒数(たまごが飛んでいる時間だけ数える)。ステージ1・2はゆっくり
@@ -564,7 +566,7 @@ let goldT=99,eggsDropped=0;
 function buildLevel(){
   const lv=S.level%LEVELS.length,L=LEVELS[lv],big=lv<BIG_STAGES;cookies=[];
   const cw=big?22:CW,sz=big?20:14,ox=Math.round((W-L[0].length*cw)/2);
-  goldT=GOLD_TIME[lv]??15;eggsDropped=0;stageT=0;moveDist=0;usedItem=false;goldBroken=false;coffeeStage=0;
+  goldT=GOLD_TIME[lv]??15;eggsDropped=0;stageT=0;moveDist=0;usedItem=false;goldBroken=false;coffeeStage=0;itemsSpawned=0;itemsCaught=0;itemsUsed=0;usedKinds=new Set();
   L.forEach((row,r)=>[...row].forEach((ch,c)=>{if(TYPES[ch])cookies.push({t:ch,hp:TYPES[ch].hp,x:ox+c*cw+1,y:OY+r*cw+1,s:sz,big});}));
 }
 function resetBall(){
@@ -622,7 +624,7 @@ function breakCookie(c,quiet){
   c.hp=0;S.score+=TYPES[c.t].pts;burst(c);if(!quiet)snd(c.t==='g'?1046:784,.08);
   // 金のクッキーからは必ずコーヒー。ステージ4以降はアイテムが少し出やすい
   if(c.t==='g'||Math.random()<(S.level>=3?.1:.06)){
-    drops.push({k:c.t==='g'?'coffee':pickItem(),x:c.x+c.s/2,y:c.y+c.s/2});
+    itemsSpawned++;drops.push({k:c.t==='g'?'coffee':pickItem(),x:c.x+c.s/2,y:c.y+c.s/2});
   }
 }
 
@@ -632,7 +634,7 @@ const ITEM_W={wide:3,multi:3,slow:3,fire:3,coffee:2};
 function pickItem(){let r=Math.random()*ITEM_KEYS.reduce((a,k)=>a+ITEM_W[k],0);for(const k of ITEM_KEYS){r-=ITEM_W[k];if(r<0)return k;}return ITEM_KEYS[0];}
 function useItem(i){
   const k=S.items[i];if(!k||mode!=='play')return;
-  S.items.splice(i,1);renderSlots();snd(988,.1,'triangle',.07);usedItem=true;
+  S.items.splice(i,1);renderSlots();snd(988,.1,'triangle',.07);usedItem=true;itemsUsed++;usedKinds.add(k);if(ITEM_KEYS.every(x=>usedKinds.has(x)))award('nosave');
   if(k==='fire')fireCount=0;
   if(k==='coffee'&&++coffeeStage>=3)award('caffeine');
   if(k==='wide'){fx.wide=12;}
@@ -917,17 +919,33 @@ $('regOk').addEventListener('click',async()=>{
     }
     try{localStorage.setItem('cookieName',name);}catch(e){}
     $('reg').hidden=true;
+    showRegResult(name,r);
+  }catch(e){$('regOk').disabled=false;bad('いまは 登録できません（あとで ためしてね）');}
+});
+function showRegResult(name,r){
     const rk=r.rank;
     const head=esc(name)+'は 現在…<br>'+(rk>20?'ランク外です':rk+'位です！');
     const msg=RANK_MSG[rk]||RANK_OUT[Math.random()*RANK_OUT.length|0];
     [523,659,784,1046].forEach((f,i)=>setTimeout(()=>snd(f,.12,'square',.05),i*100));
     showRanking(head,msg,{rank:rk,score:r.score,name});
-  }catch(e){$('regOk').disabled=false;bad('いまは 登録できません（あとで ためしてね）');}
-});
+}
 $('rkClose').addEventListener('click',()=>{$('rankBox').hidden=true;snd(392,.06);if(mode==='title')$('tBtns').hidden=false;});
 $('tRankBtn').addEventListener('click',()=>{initAudio();snd(523,.06);$('tBtns').hidden=true;showRanking();});
 // ハイスコアを更新したときだけ登録をきく
-function maybeRegister(delay){if(S.score>runStartBest&&S.score>0)setTimeout(askRegister,delay);}
+// 登録ずみの名前があれば、もう聞かずに自動で登録して順位だけ見せる
+function maybeRegister(delay){
+  if(!(S.score>runStartBest&&S.score>0))return;
+  let nm='';try{nm=localStorage.getItem('cookieName')||'';}catch(e){}
+  if(!nm){setTimeout(askRegister,delay);return;}
+  const score=S.score;
+  setTimeout(async()=>{
+    try{
+      const r=await sb('submit_score',{p_device:deviceId,p_name:nm,p_score:score});
+      if(r&&r.ok){showRegResult(nm,r);return;}
+    }catch(e){}
+    askRegister(); // うまくいかなかったときだけ、いつもの登録画面
+  },delay);
+}
 
 function newGame(d){
   S=d?{score:d.score|0,lives:d.lives|0,level:d.level|0,items:(Array.isArray(d.items)?d.items:[]).filter(k=>ITEMS[k]).slice(0,3)}
@@ -980,7 +998,7 @@ function step(dt){
     d.y+=55*dt;
     if(d.y+4>=pad.y&&d.y-4<=pad.y+pad.h&&Math.abs(d.x-pad.x)<=pad.w/2+4){
       d.got=true;
-      if(S.items.length<3){S.items.push(d.k);renderSlots();snd(1318,.08,'triangle',.06);}
+      itemsCaught++;if(S.items.length<3){S.items.push(d.k);renderSlots();snd(1318,.08,'triangle',.06);}
       else{S.score+=50;hud();snd(880,.05);}
     }
   }
@@ -1039,6 +1057,7 @@ function step(dt){
     if(eggsDropped===0)award('love');
     if(S.lives===1)award('girigiri');
     if(S.level>=4)award('king'); // ステージ5(0から数えて4)以降をクリア
+    if(itemsSpawned>=3&&itemsCaught===0)award('dango');
     if(S.level>=LEVELS.length-1){
       clearSave();showEnding();
     }else{
