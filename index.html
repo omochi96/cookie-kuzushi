@@ -185,6 +185,9 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 .tBtns:has(#tMugenRow:not([hidden])) .go{min-height:30px;padding:3px 8px;font-size:15px}
 .go.mugen{animation:none!important}
 .tBtns p{margin:0;font-size:13px;color:#8a6a50}
+.tBtns{bottom:0}
+#tXfer{position:absolute;left:3%;bottom:40.5%;margin:0;font-size:11px}
+#tBest{position:absolute;right:4%;bottom:40.5%;font-size:11px;line-height:1.3;text-align:center}
 .tBtns .go:not(.sub2):not(:disabled){animation:blink 1.2s steps(2) .6s infinite}
 @keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
 @keyframes blink{50%{filter:brightness(1.12)}}
@@ -881,7 +884,7 @@ function showTitle(){
   mode='title';TT.t=0;TT.x=-30;TT.dist=0;TT.arrived=-1;
   $('ov').hidden=true;$('title').hidden=false;$('tBtns').hidden=true;$('tConf').hidden=true;$('tSel').hidden=true;$('tCol').hidden=true;$('reg').hidden=true;$('rankBox').hidden=true;
   const sv=loadGame();$('tCont').disabled=!sv;
-  $('tBest').textContent=best?'ハイスコア '+best:'';
+  $('tBest').innerHTML=best?'ハイスコア<br>'+best:'';
   const L=$('tLogo');L.classList.remove('drop');void L.offsetWidth;L.classList.add('drop');
   setTimeout(()=>{const f=$('frame');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');sweep(180,50,.3,'square',.1);snd(70,.3,'triangle',.12);},430);
   setTimeout(()=>{if(mode==='title')[784,1046].forEach((f,i)=>setTimeout(()=>snd(f,.08,'triangle',.05),i*80));},1900);
